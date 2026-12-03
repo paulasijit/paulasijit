@@ -1,28 +1,31 @@
-name: Progress Bar CI
+name: Build profile
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [index.js, .github/workflows/main.yml]
   schedule:
     - cron: '30 18 * * *'
 
+permissions:
+  contents: write
+
 jobs:
   build:
-
     runs-on: ubuntu-latest
-
     steps:
-    - uses: actions/checkout@v2
-    - name: Use Node.js
-      uses: actions/setup-node@v1
-      with:
-        node-version: '18.x'
-    - name: Update README.md
-      run: |
-          git pull
-          node index.js > README.md
-    - name: Commit change & Push
-      run: |
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build README.md and assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node index.js
+      - name: Commit if anything changed
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -am "bot: updated README.md"
-          git push
+          git add -A
+          git diff --cached --quiet || { git commit -m "bot: rebuild profile" && git push; }

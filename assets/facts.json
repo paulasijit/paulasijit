@@ -1,0 +1,54 @@
+{
+  "followers": 5,
+  "repos": 26,
+  "since": 2017,
+  "stars": 10,
+  "repoStars": {
+    "bobble.ai.github.io": 1,
+    "coding_platform": 1,
+    "FindInsideWebiste": 0,
+    "fuelpriceData": 0,
+    "gps_truck_summary": 0,
+    "harry-poter": 1,
+    "herdr-config": 3,
+    "osrm-scripts": 0,
+    "paulasijit": 1,
+    "python_keygen": 1,
+    "resume_india": 0,
+    "resume_new": 0,
+    "SplitStringFromCapitalLetters": 0,
+    "stockmarket": 1,
+    "talkback-java-based-client-server-chat": 1,
+    "terminal-site": 0,
+    "text-2-image": 0,
+    "windows11-activator": 0
+  },
+  "languages": [
+    {
+      "name": "JavaScript",
+      "share": 0.3076923076923077
+    },
+    {
+      "name": "Python",
+      "share": 0.23076923076923078
+    },
+    {
+      "name": "CSS",
+      "share": 0.15384615384615385
+    },
+    {
+      "name": "Shell",
+      "share": 0.07692307692307693
+    },
+    {
+      "name": "Jupyter Notebook",
+      "share": 0.07692307692307693
+    },
+    {
+      "name": "Java",
+      "share": 0.07692307692307693
+    }
+  ],
+  "downloads": 12589,
+  "extVersion": "0.2.3"
+}

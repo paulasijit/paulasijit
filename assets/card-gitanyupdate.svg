@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="194" viewBox="0 0 412 194" role="img" aria-label="GitAnyUpdate">
+<style>text{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;font-size:14px;fill:#b9b7b3}.m{fill:#918f8c}.d{fill:#797775}.b{fill:#77a8cd}.y{fill:#c1a45f}.g{fill:#7ead79}.r{fill:#d77f7c}.p{fill:#ad89b9}.c{fill:#64a9ab}.f{fill:#c9c7c4}.s{font-size:12px}.h{font-size:16px;font-weight:600}</style>
+<rect x="0.5" y="0.5" width="411" height="193" fill="#000000" stroke="#2a2a2a"/>
+<rect x="1" y="1" width="410" height="30" fill="#0a0a0a"/>
+<line x1="0" y1="31.5" x2="412" y2="31.5" stroke="#2a2a2a"/>
+<rect x="14" y="12" width="8" height="8" fill="#797775"/><rect x="28" y="12" width="8" height="8" fill="#797775" opacity=".6"/><rect x="42" y="12" width="8" height="8" fill="#797775" opacity=".35"/>
+<text x="64" y="21" class="m s">GitAnyUpdate</text>
+<text x="20" y="62" class="f h">GitAnyUpdate</text><text x="392" y="62" text-anchor="end" class="g s">VS Code extension</text><text x="20" y="90" class="m" style="font-size:13px">Manage GitHub Projects V2 from VS Code:</text><text x="20" y="110" class="m" style="font-size:13px">boards, items and status without leaving the</text><text x="20" y="130" class="m" style="font-size:13px">editor.</text><line x1="20" y1="154" x2="392" y2="154" stroke="#2a2a2a"/><rect x="20" y="167" width="8" height="8" fill="#77a8cd"/><text x="34" y="176" class="m s">TypeScript</text><text x="125" y="176" class="g s">12.5k downloads</text><text x="252.5" y="176" class="d s">v0.2.3</text>
+</svg>
