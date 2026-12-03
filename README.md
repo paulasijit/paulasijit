@@ -24,6 +24,10 @@ I'm Asijit. By day I'm a **Senior Software Development Engineer**, **CISO** and 
 
 More on my work account, [@asijit-paul-mapup](https://github.com/asijit-paul-mapup).
 
+## Trophies
+
+<img src="assets/trophies.svg" width="100%" alt="Trophy shelf: a rank from C to S for each of my GitHub numbers">
+
 ## Numbers
 
 <img src="assets/stats.svg" width="100%" alt="12.5k extension downloads, 10 stars, 26 public repos, 5 followers">

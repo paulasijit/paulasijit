@@ -40,6 +40,9 @@ async function facts() {
     if (total) f.languages = Object.entries(count).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([name, n]) => ({ name, share: n / total }));
   } catch (e) { console.error("github:", e.message); }
   try {
+    if (token) Object.assign(f, await activity(USER, token));
+  } catch (e) { console.error("activity:", e.message); }
+  try {
     const ext = await get("https://open-vsx.org/api/GitANyUpdate/git-any-update");
     f.downloads = ext.downloadCount;
     f.extVersion = ext.version;
@@ -166,6 +169,59 @@ function areas() {
   return frame(840, 226, "work --areas", body);
 }
 
+// GitHub's own numbers as any visitor sees them: contributions day by day, pull requests, issues.
+async function activity(login, token) {
+  const query = `{ user(login:"${login}"){ pullRequests{ totalCount } issues{ totalCount } contributionsCollection{ contributionCalendar{ totalContributions weeks{ contributionDays{ contributionCount } } } } } }`;
+  const r = await fetch("https://api.github.com/graphql", { method: "POST", headers: { Authorization: `Bearer ${token}`, "User-Agent": "profile-readme" }, body: JSON.stringify({ query }) });
+  const user = (await r.json())?.data?.user;
+  if (!user) throw new Error("no activity data");
+  const cal = user.contributionsCollection.contributionCalendar;
+  return { contributions: cal.totalContributions, prs: user.pullRequests.totalCount, issues: user.issues.totalCount, calendar: cal.weeks.map((w) => w.contributionDays.map((d) => d.contributionCount)) };
+}
+
+// A rank per number, like a trophy shelf. `steps` are where C, B, A and S begin.
+const RANKS = [["C", "m"], ["B", "g"], ["A", "b"], ["S", "y"]];
+function trophies(items) {
+  const w = 840 / items.length;
+  let body = "";
+  items.forEach(([title, value, shown, steps], i) => {
+    const x = i * w, cx = x + w / 2;
+    const level = steps.filter((s) => value >= s).length;
+    const [letter, cls] = level ? RANKS[level - 1] : ["-", "d"];
+    const next = steps[level], prev = level ? steps[level - 1] : 0;
+    const fill = next ? Math.max(0.04, Math.min(1, (value - prev) / (next - prev))) : 1;
+    if (i) body += `<line x1="${x.toFixed(1)}" y1="32" x2="${x.toFixed(1)}" y2="196" stroke="${C.line}"/>`;
+    // The cup: bowl, handles, stem and base, in the rank's color.
+    body += `<g class="${cls}" transform="translate(${(cx - 22).toFixed(1)},50)" fill="none" stroke="currentColor" stroke-width="2.4" style="color:${{ m: C.muted, g: C.green, b: C.blue, y: C.yellow, d: C.dim }[cls]}">
+<path d="M10 2h24v16a12 12 0 0 1-24 0z" fill="currentColor" fill-opacity=".14"/><path d="M10 6H3v5a7 7 0 0 0 7 7M34 6h7v5a7 7 0 0 1-7 7M22 30v9M13 41h18"/></g>`;
+    body += `<text x="${cx.toFixed(1)}" y="70" text-anchor="middle" class="${cls}" style="font-size:13px;font-weight:700">${letter}</text>`;
+    body += `<text x="${cx.toFixed(1)}" y="122" text-anchor="middle" class="f" style="font-size:13px;font-weight:600">${esc(title)}</text>`;
+    body += `<text x="${cx.toFixed(1)}" y="142" text-anchor="middle" class="m s">${esc(shown)}</text>`;
+    const bw = w - 40;
+    body += `<rect x="${(x + 20).toFixed(1)}" y="158" width="${bw.toFixed(1)}" height="4" fill="${C.line}"/><rect x="${(x + 20).toFixed(1)}" y="158" width="${(bw * fill).toFixed(1)}" height="4" class="${cls}"/>`;
+    body += `<text x="${cx.toFixed(1)}" y="181" text-anchor="middle" class="d" style="font-size:10.5px">${next ? `next: ${num(next)}` : "top rank"}</text>`;
+  });
+  return frame(840, 197, "trophies", body);
+}
+
+// A year of contributions, one square a day.
+function heatmap(f) {
+  const weeks = f.calendar ?? [];
+  const max = Math.max(1, ...weeks.flat());
+  const shade = ["#161616", "#1f3a22", "#35603a", "#538c57", "#7ead79"];
+  const step = 792 / Math.max(weeks.length, 1), cell = Math.min(12, step - 3);
+  let body = `<text x="24" y="58" class="f" style="font-size:20px;font-weight:600">${num(f.contributions ?? 0)}</text><text x="${24 + String(num(f.contributions ?? 0)).length * 12.4 + 10}" y="58" class="m s">contributions in the last year</text>`;
+  weeks.forEach((days, i) => days.forEach((n, j) => {
+    const level = n === 0 ? 0 : Math.min(4, 1 + Math.floor((Math.log(n + 1) / Math.log(max + 1)) * 3.999));
+    body += `<rect x="${(24 + i * step).toFixed(1)}" y="${76 + j * (cell + 3)}" width="${cell.toFixed(1)}" height="${cell.toFixed(1)}" fill="${shade[level]}"/>`;
+  }));
+  const bottom = 76 + 7 * (cell + 3);
+  body += `<text x="816" y="${bottom + 16}" text-anchor="end" class="d" style="font-size:10.5px">more</text>`;
+  shade.forEach((c, i) => { body += `<rect x="${708 + i * 15}" y="${bottom + 6}" width="11" height="11" fill="${c}"/>`; });
+  body += `<text x="700" y="${bottom + 16}" text-anchor="end" class="d" style="font-size:10.5px">less</text>`;
+  return frame(840, bottom + 30, "contributions --last-year", body);
+}
+
 function readme(f) {
   return `<a href="https://github.com/${USER}"><img src="assets/header.svg" width="100%" alt="Asijit Paul, Senior SDE, CISO and security researcher in Kolkata, India. Open-source tools for people who work with coding agents."></a>
 
@@ -193,7 +249,11 @@ I'm Asijit. By day I'm a **Senior Software Development Engineer**, **CISO** and 
 
 More on my work account, [@asijit-paul-mapup](https://github.com/asijit-paul-mapup).
 
-## Numbers
+## Trophies
+
+<img src="assets/trophies.svg" width="100%" alt="Trophy shelf: a rank from C to S for each of my GitHub numbers">
+
+${(f.contributions ?? 0) >= 200 && f.calendar?.length ? `<img src="assets/contributions.svg" width="100%" alt="${num(f.contributions ?? 0)} contributions in the last year, one square per day">\n\n` : ""}## Numbers
 
 <img src="assets/stats.svg" width="100%" alt="${num(f.downloads ?? 0)} extension downloads, ${f.stars ?? 0} stars, ${f.repos ?? 0} public repos, ${f.followers ?? 0} followers">
 
@@ -224,6 +284,16 @@ Open to interesting work and collaborations. The fastest way to reach me is a Li
   fs.writeFileSync("assets/header.svg", header());
   fs.writeFileSync("assets/stats.svg", stats(f));
   fs.writeFileSync("assets/areas.svg", areas());
+  fs.writeFileSync("assets/trophies.svg", trophies([
+    ["Stars", f.stars ?? 0, `${f.stars ?? 0} stars`, [1, 10, 50, 200]],
+    ["Contributions", f.contributions ?? 0, `${num(f.contributions ?? 0)} this year`, [1, 100, 500, 1000]],
+    ["Pull requests", f.prs ?? 0, `${f.prs ?? 0} opened`, [1, 10, 50, 200]],
+    ["Repositories", f.repos ?? 0, `${f.repos ?? 0} public`, [1, 10, 20, 50]],
+    ["Downloads", f.downloads ?? 0, `${num(f.downloads ?? 0)} total`, [100, 1000, 10000, 50000]],
+    ["Followers", f.followers ?? 0, `${f.followers ?? 0} people`, [1, 10, 50, 200]],
+    ["Experience", new Date().getUTCFullYear() - (f.since ?? new Date().getUTCFullYear()), `${new Date().getUTCFullYear() - (f.since ?? new Date().getUTCFullYear())} years`, [1, 3, 5, 8]],
+  ]));
+  if ((f.contributions ?? 0) >= 200 && f.calendar?.length) fs.writeFileSync("assets/contributions.svg", heatmap(f));
   const star = (repo) => `★ ${f.repoStars?.[repo] ?? 0}`;
   fs.writeFileSync("assets/card-herdr.svg", card("herdr-config", "Herdr layout + mods", "y", "A true-black Herdr workspace with a built-in code editor and an agent status board.", [["JavaScript", "m", C.yellow], [star("herdr-config"), "y"], ["MIT", "d"]]));
   fs.writeFileSync("assets/card-gitanyupdate.svg", card("GitAnyUpdate", "VS Code extension", "g", "Manage GitHub Projects V2 from VS Code: boards, items and status without leaving the editor.", [["TypeScript", "m", C.blue], [`${num(f.downloads ?? 0)} downloads`, "g"], [`v${f.extVersion ?? ""}`, "d"]]));
