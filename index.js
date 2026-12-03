@@ -64,7 +64,8 @@ ${body}
 function header() {
   const lines = [
     [["$ ", "d"], ["whoami", "f"]],
-    [["Asijit Paul", "f h"], ["  ·  developer  ·  Kolkata, India", "m"]],
+    [["Asijit Paul", "f h"], ["  ·  Kolkata, India", "m"]],
+    [["Senior SDE", "y"], ["  ·  ", "d"], ["CISO", "r"], ["  ·  ", "d"], ["Security Researcher", "g"]],
     [],
     [["$ ", "d"], ["cat ", "f"], ["focus.txt", "b"]],
     [["Open-source tools for people who work with coding agents.", "f"]],
@@ -144,10 +145,31 @@ function stats(f) {
   return frame(840, 284, "stats --live", body);
 }
 
-function readme(f) {
-  return `<a href="https://github.com/${USER}"><img src="assets/header.svg" width="100%" alt="Asijit Paul, developer in Kolkata, India. Open-source tools for people who work with coding agents."></a>
+// What I do, as four panes of one window.
+function areas() {
+  const panes = [
+    ["backend", "y", "Backend and data", ["APIs and services for", "tolls, routing, maps, GPS", "and fleet data."]],
+    ["security", "r", "Security", ["I lead security for the", "company: research, review,", "triage and hardening."]],
+    ["cloud", "b", "Cloud and DevOps", ["Infra, containers, CI/CD", "and keeping production", "healthy."]],
+    ["agents", "g", "AI agent workflows", ["Teams of coding agents on", "real engineering work, and", "the tooling to run them."]],
+  ];
+  let body = "";
+  panes.forEach(([tag, cls, title, lines], i) => {
+    const x = 1 + i * 209.5;
+    if (i) body += `<line x1="${x}" y1="32" x2="${x}" y2="188" stroke="${C.line}"/>`;
+    body += `<text x="${x + 18}" y="60" class="${cls} s">${esc(tag)}/</text>`;
+    body += `<text x="${x + 18}" y="86" class="f" style="font-size:15px;font-weight:600">${esc(title)}</text>`;
+    lines.forEach((l, j) => { body += `<text x="${x + 18}" y="${112 + j * 19}" class="m" style="font-size:11.5px">${esc(l)}</text>`; });
+  });
+  body += `<line x1="0" y1="188.5" x2="840" y2="188.5" stroke="${C.line}"/>`;
+  body += `<text x="19" y="210" class="d s">also: frontend and dashboards, when the product needs a face</text>`;
+  return frame(840, 226, "work --areas", body);
+}
 
-I'm Asijit. I build developer tools in the open: things I needed for my own work, cleaned up so other people can use them. Lately that means tooling around AI coding agents, and editor extensions.
+function readme(f) {
+  return `<a href="https://github.com/${USER}"><img src="assets/header.svg" width="100%" alt="Asijit Paul, Senior SDE, CISO and security researcher in Kolkata, India. Open-source tools for people who work with coding agents."></a>
+
+I'm Asijit. By day I'm a **Senior Software Development Engineer**, **CISO** and **security researcher** at [MapUp](https://mapup.ai), working on transportation data. In my own time I build developer tools in the open: things I needed for my own work, cleaned up so other people can use them. Lately that means tooling around AI coding agents, and editor extensions.
 
 ## What I've built
 
@@ -165,6 +187,12 @@ I'm Asijit. I build developer tools in the open: things I needed for my own work
 - **[herdr-config](https://github.com/${USER}/herdr-config)** is a layout and two mods for [Herdr](https://herdr.dev), the app for running coding agents in terminals. It adds a code editor with word completion and format-on-save, and a board that shows which agent is waiting for you. Listed in the [Herdr gallery](https://herdr.dev/gallery/).
 - **[GitAnyUpdate](https://open-vsx.org/extension/GitANyUpdate/git-any-update)** lets you manage GitHub Projects V2 without leaving VS Code. ${num(f.downloads ?? 0)} downloads on Open VSX.
 
+## What I do for a living
+
+<img src="assets/areas.svg" width="100%" alt="Four areas: backend and data, security, cloud and DevOps, AI agent workflows">
+
+More on my work account, [@asijit-paul-mapup](https://github.com/asijit-paul-mapup).
+
 ## Numbers
 
 <img src="assets/stats.svg" width="100%" alt="${num(f.downloads ?? 0)} extension downloads, ${f.stars ?? 0} stars, ${f.repos ?? 0} public repos, ${f.followers ?? 0} followers">
@@ -178,6 +206,7 @@ I'm Asijit. I build developer tools in the open: things I needed for my own work
 | **Languages** | Go · Python · JavaScript · TypeScript · Java · C/C++ · SQL · Shell |
 | **Frontend** | React · Node.js |
 | **Infra** | AWS · Docker · Kubernetes · Linux · CI/CD |
+| **Security** | Security research · application and cloud security |
 | **Daily drivers** | Claude Code · Herdr · OpenRig · VS Code |
 
 ## Find me
@@ -194,6 +223,7 @@ Open to interesting work and collaborations. The fastest way to reach me is a Li
   fs.writeFileSync("assets/facts.json", JSON.stringify(f, null, 2) + "\n");
   fs.writeFileSync("assets/header.svg", header());
   fs.writeFileSync("assets/stats.svg", stats(f));
+  fs.writeFileSync("assets/areas.svg", areas());
   const star = (repo) => `★ ${f.repoStars?.[repo] ?? 0}`;
   fs.writeFileSync("assets/card-herdr.svg", card("herdr-config", "Herdr layout + mods", "y", "A true-black Herdr workspace with a built-in code editor and an agent status board.", [["JavaScript", "m", C.yellow], [star("herdr-config"), "y"], ["MIT", "d"]]));
   fs.writeFileSync("assets/card-gitanyupdate.svg", card("GitAnyUpdate", "VS Code extension", "g", "Manage GitHub Projects V2 from VS Code: boards, items and status without leaving the editor.", [["TypeScript", "m", C.blue], [`${num(f.downloads ?? 0)} downloads`, "g"], [`v${f.extVersion ?? ""}`, "d"]]));

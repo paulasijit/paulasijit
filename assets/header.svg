@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="272" viewBox="0 0 840 272" role="img" aria-label="asijit@kolkata: ~">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="295" viewBox="0 0 840 295" role="img" aria-label="asijit@kolkata: ~">
 <style>text{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;font-size:14px;fill:#b9b7b3}.m{fill:#918f8c}.d{fill:#797775}.b{fill:#77a8cd}.y{fill:#c1a45f}.g{fill:#7ead79}.r{fill:#d77f7c}.p{fill:#ad89b9}.c{fill:#64a9ab}.f{fill:#c9c7c4}.s{font-size:12px}.h{font-size:16px;font-weight:600}.l{animation:in .3s ease-out backwards}.k{animation:blink 1.1s steps(1) infinite}@keyframes in{from{opacity:0}}@keyframes blink{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.l,.k{animation:none}}</style>
-<rect x="0.5" y="0.5" width="839" height="271" fill="#000000" stroke="#2a2a2a"/>
+<rect x="0.5" y="0.5" width="839" height="294" fill="#000000" stroke="#2a2a2a"/>
 <rect x="1" y="1" width="838" height="30" fill="#0a0a0a"/>
 <line x1="0" y1="31.5" x2="840" y2="31.5" stroke="#2a2a2a"/>
 <rect x="14" y="12" width="8" height="8" fill="#797775"/><rect x="28" y="12" width="8" height="8" fill="#797775" opacity=".6"/><rect x="42" y="12" width="8" height="8" fill="#797775" opacity=".35"/>
 <text x="64" y="21" class="m s">asijit@kolkata: ~</text>
 <text x="24" y="62" class="l" style="animation-delay:0.00s"><tspan class="d" xml:space="preserve">$ </tspan><tspan class="f" xml:space="preserve">whoami</tspan></text>
-<text x="24" y="85" class="l" style="animation-delay:0.45s"><tspan class="f h" xml:space="preserve">Asijit Paul</tspan><tspan class="m" xml:space="preserve">  ·  developer  ·  Kolkata, India</tspan></text>
-<text x="24" y="131" class="l" style="animation-delay:0.90s"><tspan class="d" xml:space="preserve">$ </tspan><tspan class="f" xml:space="preserve">cat </tspan><tspan class="b" xml:space="preserve">focus.txt</tspan></text>
-<text x="24" y="154" class="l" style="animation-delay:1.35s"><tspan class="f" xml:space="preserve">Open-source tools for people who work with coding agents.</tspan></text>
-<text x="24" y="200" class="l" style="animation-delay:1.80s"><tspan class="d" xml:space="preserve">$ </tspan><tspan class="f" xml:space="preserve">ls </tspan><tspan class="b" xml:space="preserve">projects/</tspan></text>
-<text x="24" y="223" class="l" style="animation-delay:2.25s"><tspan class="y" xml:space="preserve">herdr-config</tspan><tspan xml:space="preserve">    </tspan><tspan class="g" xml:space="preserve">GitAnyUpdate</tspan><tspan xml:space="preserve">    </tspan><tspan class="c" xml:space="preserve">terminal-site</tspan><tspan xml:space="preserve">    </tspan><tspan class="p" xml:space="preserve">coding_platform</tspan></text>
-<text x="24" y="246" class="l" style="animation-delay:2.70s"><tspan class="d">$ </tspan></text><rect x="41" y="233" width="9" height="17" fill="#b9b7b3" class="k" style="animation-delay:2.70s"/>
+<text x="24" y="85" class="l" style="animation-delay:0.45s"><tspan class="f h" xml:space="preserve">Asijit Paul</tspan><tspan class="m" xml:space="preserve">  ·  Kolkata, India</tspan></text>
+<text x="24" y="108" class="l" style="animation-delay:0.90s"><tspan class="y" xml:space="preserve">Senior SDE</tspan><tspan class="d" xml:space="preserve">  ·  </tspan><tspan class="r" xml:space="preserve">CISO</tspan><tspan class="d" xml:space="preserve">  ·  </tspan><tspan class="g" xml:space="preserve">Security Researcher</tspan></text>
+<text x="24" y="154" class="l" style="animation-delay:1.35s"><tspan class="d" xml:space="preserve">$ </tspan><tspan class="f" xml:space="preserve">cat </tspan><tspan class="b" xml:space="preserve">focus.txt</tspan></text>
+<text x="24" y="177" class="l" style="animation-delay:1.80s"><tspan class="f" xml:space="preserve">Open-source tools for people who work with coding agents.</tspan></text>
+<text x="24" y="223" class="l" style="animation-delay:2.25s"><tspan class="d" xml:space="preserve">$ </tspan><tspan class="f" xml:space="preserve">ls </tspan><tspan class="b" xml:space="preserve">projects/</tspan></text>
+<text x="24" y="246" class="l" style="animation-delay:2.70s"><tspan class="y" xml:space="preserve">herdr-config</tspan><tspan xml:space="preserve">    </tspan><tspan class="g" xml:space="preserve">GitAnyUpdate</tspan><tspan xml:space="preserve">    </tspan><tspan class="c" xml:space="preserve">terminal-site</tspan><tspan xml:space="preserve">    </tspan><tspan class="p" xml:space="preserve">coding_platform</tspan></text>
+<text x="24" y="269" class="l" style="animation-delay:3.15s"><tspan class="d">$ </tspan></text><rect x="41" y="256" width="9" height="17" fill="#b9b7b3" class="k" style="animation-delay:3.15s"/>
 </svg>

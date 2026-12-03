@@ -1,6 +1,6 @@
-<a href="https://github.com/paulasijit"><img src="assets/header.svg" width="100%" alt="Asijit Paul, developer in Kolkata, India. Open-source tools for people who work with coding agents."></a>
+<a href="https://github.com/paulasijit"><img src="assets/header.svg" width="100%" alt="Asijit Paul, Senior SDE, CISO and security researcher in Kolkata, India. Open-source tools for people who work with coding agents."></a>
 
-I'm Asijit. I build developer tools in the open: things I needed for my own work, cleaned up so other people can use them. Lately that means tooling around AI coding agents, and editor extensions.
+I'm Asijit. By day I'm a **Senior Software Development Engineer**, **CISO** and **security researcher** at [MapUp](https://mapup.ai), working on transportation data. In my own time I build developer tools in the open: things I needed for my own work, cleaned up so other people can use them. Lately that means tooling around AI coding agents, and editor extensions.
 
 ## What I've built
 
@@ -18,6 +18,12 @@ I'm Asijit. I build developer tools in the open: things I needed for my own work
 - **[herdr-config](https://github.com/paulasijit/herdr-config)** is a layout and two mods for [Herdr](https://herdr.dev), the app for running coding agents in terminals. It adds a code editor with word completion and format-on-save, and a board that shows which agent is waiting for you. Listed in the [Herdr gallery](https://herdr.dev/gallery/).
 - **[GitAnyUpdate](https://open-vsx.org/extension/GitANyUpdate/git-any-update)** lets you manage GitHub Projects V2 without leaving VS Code. 12.5k downloads on Open VSX.
 
+## What I do for a living
+
+<img src="assets/areas.svg" width="100%" alt="Four areas: backend and data, security, cloud and DevOps, AI agent workflows">
+
+More on my work account, [@asijit-paul-mapup](https://github.com/asijit-paul-mapup).
+
 ## Numbers
 
 <img src="assets/stats.svg" width="100%" alt="12.5k extension downloads, 10 stars, 26 public repos, 5 followers">
@@ -31,6 +37,7 @@ I'm Asijit. I build developer tools in the open: things I needed for my own work
 | **Languages** | Go · Python · JavaScript · TypeScript · Java · C/C++ · SQL · Shell |
 | **Frontend** | React · Node.js |
 | **Infra** | AWS · Docker · Kubernetes · Linux · CI/CD |
+| **Security** | Security research · application and cloud security |
 | **Daily drivers** | Claude Code · Herdr · OpenRig · VS Code |
 
 ## Find me
