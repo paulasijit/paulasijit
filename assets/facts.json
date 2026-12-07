@@ -49,9 +49,9 @@
       "share": 0.07692307692307693
     }
   ],
-  "downloads": 12596,
+  "downloads": 12600,
   "extVersion": "0.2.3",
-  "contributions": 63,
+  "contributions": 57,
   "prs": 15,
   "issues": 3,
   "calendar": [
@@ -524,6 +524,7 @@
       0
     ],
     [
+      0,
       0
     ]
   ]

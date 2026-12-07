@@ -16,7 +16,7 @@ I'm Asijit. By day I'm a **Senior Software Development Engineer**, **CISO** and 
 </p>
 
 - **[herdr-config](https://github.com/paulasijit/herdr-config)** is a layout and two mods for [Herdr](https://herdr.dev), the app for running coding agents in terminals. It adds a code editor with word completion and format-on-save, and a board that shows which agent is waiting for you. Listed in the [Herdr gallery](https://herdr.dev/gallery/).
-- **[GitAnyUpdate](https://open-vsx.org/extension/GitANyUpdate/git-any-update)** lets you manage GitHub Projects V2 without leaving VS Code. 12.5k downloads on Open VSX.
+- **[GitAnyUpdate](https://open-vsx.org/extension/GitANyUpdate/git-any-update)** lets you manage GitHub Projects V2 without leaving VS Code. 12.6k downloads on Open VSX.
 
 ## What I do for a living
 
@@ -30,7 +30,7 @@ More on my work account, [@asijit-paul-mapup](https://github.com/asijit-paul-map
 
 ## Numbers
 
-<img src="assets/stats.svg" width="100%" alt="12.5k extension downloads, 10 stars, 26 public repos, 5 followers">
+<img src="assets/stats.svg" width="100%" alt="12.6k extension downloads, 10 stars, 26 public repos, 5 followers">
 
 <sub>Drawn by a script in this repo once a day. No third-party badge services.</sub>
 
